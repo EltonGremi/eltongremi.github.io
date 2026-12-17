@@ -2302,6 +2302,14 @@
             if (activeBtn) activeBtn.classList.add('active');
 
             const dict = i18n[lang];
+            const articleLink = document.querySelector('[data-i18n="article_link"]');
+            if (articleLink) {
+                articleLink.href = lang === 'sq'
+                    ? '/articles/cyber-deception-agentic-ai/sq/'
+                    : lang === 'it'
+                        ? '/articles/cyber-deception-agentic-ai/it/'
+                        : '/articles/cyber-deception-agentic-ai/';
+            }
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key] !== undefined) {

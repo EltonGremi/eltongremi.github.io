@@ -11,6 +11,9 @@
     <meta name="theme-color" content="#080d17">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
+    <!-- CSP di base: limita le origini e disabilita plugin/contenuti incorporati. Gli inline restano temporaneamente consentiti per compatibilità con l'interfaccia attuale. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+
     <!-- Canonical & Hreflang për SEO Shumëgjuhësh -->
     <link id="canonical-link" rel="canonical" href="https://eltongremi.github.io/">
 
@@ -2323,11 +2326,19 @@
         function syncThemeSymbol() {
             themeSymbol.textContent = htmlEl.classList.contains('dark') ? '☀' : '☾';
         }
-        if (localStorage.getItem('theme') === 'light') htmlEl.classList.remove('dark');
+        try {
+            if (localStorage.getItem('theme') === 'light') htmlEl.classList.remove('dark');
+        } catch (err) {
+            // Lo storage può essere disabilitato: il sito continua con il tema predefinito.
+        }
         syncThemeSymbol();
         themeBtn.addEventListener('click', () => {
             htmlEl.classList.toggle('dark');
-            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            try {
+                localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            } catch (err) {
+                // Il cambio tema resta attivo anche se non è possibile salvarlo.
+            }
             syncThemeSymbol();
         });
 
@@ -2478,7 +2489,11 @@
             }
 
             submissions.push(now);
-            localStorage.setItem('eg_contact_rate', JSON.stringify(submissions));
+            try {
+                localStorage.setItem('eg_contact_rate', JSON.stringify(submissions));
+            } catch (err) {
+                // Il rate limit client-side è solo una misura accessoria; il sito resta utilizzabile.
+            }
             showToast(toasts.msg_sent);
 
             const mailto = `mailto:${getProtectedEmail()}?subject=${encodeURIComponent(subject + ' - ' + name)}&body=${encodeURIComponent('Nga: ' + name + ' (' + email + ')\n\n' + message)}`;

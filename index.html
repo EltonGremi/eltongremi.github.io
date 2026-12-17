@@ -1400,6 +1400,20 @@
             </div>
         </section>
 
+        <!-- ==================== ARTIKUJT ==================== -->
+        <section id="articujt">
+            <div class="container">
+                <span class="sec-tag" data-i18n="article_tag">// ARTIKUJ TEKNIKË</span>
+                <h2 class="sec-title" data-i18n="article_title">Shkrime dhe analiza teknike</h2>
+                <p class="sec-desc" data-i18n="article_desc">Ide, analiza dhe propozime praktike mbi cybersecurity dhe teknologjinë.</p>
+                <article class="card" style="margin-top:1.5rem;">
+                    <h3 data-i18n="article_name">Cyber Deception for Agentic AI: What If We Let Them Enter the Trap?</h3>
+                    <p data-i18n="article_summary">Një propozim arkitekturor për përdorimin e cyber deception, honeypots dhe mjediseve të izoluara për mbrojtjen nga agjentët autonomë të IA-së.</p>
+                    <a id="article-read-link" class="link-btn" href="/articles/cyber-deception-agentic-ai/" data-i18n="article_link">Lexo artikullin →</a>
+                </article>
+            </div>
+        </section>
+
         <!-- ==================== 06. KONTAKTI ==================== -->
         <section id="kontakti">
             <div class="container contact-grid">
@@ -1733,6 +1747,12 @@
                 add_info_3: "<strong>Gatishmëri për formim të vazhdueshëm</strong> dhe teknologji të reja",
                 sec5_tag: "// 05. Portofoli Teknik & R&D",
                 sec5_title: "Projekte Personale & Laboratorë Teknikë",
+                article_tag: "// ARTIKUJ TEKNIKË",
+                article_title: "Shkrime dhe analiza teknike",
+                article_desc: "Ide, analiza dhe propozime praktike mbi cybersecurity dhe teknologjinë.",
+                article_name: "Cyber Deception for Agentic AI: What If We Let Them Enter the Trap?",
+                article_summary: "Një propozim arkitekturor për përdorimin e cyber deception, honeypots dhe mjediseve të izoluara për mbrojtjen nga agjentët autonomë të IA-së.",
+                article_link: "Lexo artikullin →",
                 sec5_desc: "Arkitektura me disponueshmëri të lartë, sisteme të automatizuara për monitorimin e sigurisë dhe prototipe softuerike të zhvilluara për optimizimin e operacioneve IT.",
                 pdet_challenge_lbl: "Sfida Teknike:",
                 pdet_solution_lbl: "Arkitektura & Zgjidhja:",
@@ -1871,6 +1891,12 @@
                 add_info_3: "<strong>Formazione continua</strong> su nuove tecnologie",
                 sec5_tag: "// 05. Portfolio Tecnico & R&D",
                 sec5_title: "Progetti Personali & Laboratori Tecnici",
+                article_tag: "// ARTICOLI TECNICI",
+                article_title: "Articoli e analisi tecniche",
+                article_desc: "Ide, analisi e proposte pratiche su cybersecurity e tecnologia.",
+                article_name: "Cyber Deception per l’IA agentica: e se la lasciassimo entrare in trappola?",
+                article_summary: "Una proposta architetturale per usare cyber deception, honeypot e ambienti isolati nella difesa dagli agenti IA autonomi.",
+                article_link: "Leggi l’articolo →",
                 sec5_desc: "Architetture ad alta affidabilità, sistemi automatizzati di monitoraggio sicurezza e prototipi software sviluppati per ottimizzare le operazioni IT.",
                 pdet_challenge_lbl: "Sfida Tecnica:",
                 pdet_solution_lbl: "Architettura & Soluzione:",
@@ -2009,6 +2035,12 @@
                 add_info_3: "<strong>Continuous learning</strong> in emerging Cloud & Security tech",
                 sec5_tag: "// 05. Technical Portfolio & R&D",
                 sec5_title: "Personal Projects & Technical Labs",
+                article_tag: "// TECHNICAL ARTICLES",
+                article_title: "Technical articles and analysis",
+                article_desc: "Ideas, analysis and practical proposals on cybersecurity and technology.",
+                article_name: "Cyber Deception for Agentic AI: What If We Let Them Enter the Trap?",
+                article_summary: "An architectural proposal for using cyber deception, honeypots and isolated environments to defend against autonomous AI agents.",
+                article_link: "Read the article →",
                 sec5_desc: "High-availability architectures, automated security monitoring systems, and software prototypes built to streamline IT operations.",
                 pdet_challenge_lbl: "Technical Challenge:",
                 pdet_solution_lbl: "Architecture & Solution:",
@@ -2282,6 +2314,14 @@
             if (activeBtn) activeBtn.classList.add('active');
 
             const dict = i18n[lang];
+            const articleLink = document.getElementById('article-read-link');
+            if (articleLink) {
+                articleLink.href = lang === 'sq'
+                    ? '/articles/cyber-deception-agentic-ai/sq/'
+                    : lang === 'it'
+                        ? '/articles/cyber-deception-agentic-ai/it/'
+                        : '/articles/cyber-deception-agentic-ai/';
+            }
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key] !== undefined) {

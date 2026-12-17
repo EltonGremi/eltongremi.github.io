@@ -13,10 +13,6 @@
 
     <!-- Canonical & Hreflang për SEO Shumëgjuhësh -->
     <link id="canonical-link" rel="canonical" href="https://eltongremi.github.io/">
-    <link rel="alternate" hreflang="sq" href="https://eltongremi.github.io/?lang=sq">
-    <link rel="alternate" hreflang="it" href="https://eltongremi.github.io/?lang=it">
-    <link rel="alternate" hreflang="en" href="https://eltongremi.github.io/?lang=en">
-    <link rel="alternate" hreflang="x-default" href="https://eltongremi.github.io/">
 
     <!-- Open Graph & Twitter Card -->
     <meta property="og:type" content="profile">
@@ -102,19 +98,16 @@
             {
               "@type": "ListItem",
               "position": 1,
-              "url": "https://eltongremi.github.io/?project=backup-dr",
               "name": "Automatizim Backup & Disaster Recovery Linux/Windows me Bash, PowerShell & Python"
             },
             {
               "@type": "ListItem",
               "position": 2,
-              "url": "https://eltongremi.github.io/?project=k8s-microservices",
               "name": "Infrastrukturë Mikroservisesh me Disponueshmëri të Lartë në Docker & Kubernetes"
             },
             {
               "@type": "ListItem",
               "position": 3,
-              "url": "https://eltongremi.github.io/?project=incident-monitoring",
               "name": "Sistem Monitorimi & Përgjigje Proaktive ndaj Incidenteve të Sigurisë"
             }
           ]
@@ -2255,10 +2248,10 @@
             if (metaDesc) metaDesc.setAttribute('content', pageDesc);
 
             const canonicalEl = document.getElementById('canonical-link');
-            if (canonicalEl) canonicalEl.setAttribute('href', url.toString());
+            // Canonical ثابت: زبان‌ها و پنجره‌های پروژه نسخه‌های مستقل و قابل ایندکس نیستند؛ URL اصلی مرجع می‌ماند.
 
             const ogUrl = document.getElementById('og-url');
-            if (ogUrl) ogUrl.setAttribute('content', url.toString());
+            if (ogUrl) ogUrl.setAttribute('content', BASE_CANONICAL);
             const ogLoc = document.getElementById('og-locale');
             if (ogLoc) ogLoc.setAttribute('content', dict.og_locale);
             const ogTitle = document.getElementById('og-title');
